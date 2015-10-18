@@ -15,11 +15,11 @@
   * 캐시 (memcache)
 
 * 연결 관계
-  LoginServer - GameServer  - CouchDB (memcache, couchbase)
-              - GameServer
-              - GameServer
+  LoginServer - GameServer(N개) - CouchDB (memcache, couchbase)
+
 ## CouchDB
-CouchDB 버킷
+CouchDB Buckets 구조를 대략적으로 설명한다.
+
 * CouchBase
     * PcIdCounter : CouchBase의 Atomic 연산과 Add 연산을 이용해서 유일한 PcId 키 값을 받아온다.
     * PcAccount : PcId Key로 Value 저장
