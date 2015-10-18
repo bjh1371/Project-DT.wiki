@@ -10,7 +10,19 @@
 * GameServer
   * 실제 게임 로직 담당
 
-* Database(Couchbase)
+* CouchDB
   * 유저 데이터 저장 
   * 캐시 (memcache)
+
+* 연결 관계
+  LoginServer - GameServer  - CouchDB (memcache, couchbase)
+              - GameServer
+              - GameServer
+## CouchDB
+CouchDB 버킷
+* CouchBase
+    * PcIdCounter : CouchBase의 Atomic 연산과 Add 연산을 이용해서 유일한 PcId 키 값을 받아온다.
+    * PcAccount : PcId Key로 Value 저장
+* Memcache
+  * PcCache : PcId를 Key로 Pc가 현재 어느 게임서버에서 어떤 상태인지 저장
 
