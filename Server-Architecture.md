@@ -15,7 +15,9 @@
   * 캐시 (memcache)
 
 * 연결 관계
-  LoginServer - GameServer(N개) - CouchDB (memcache, couchbase)
+  * LoginServer <- GameServer(N개) 
+  * LoginServer, GameServer -> CouchDB (로그인, 게임서버 모두 DB연결)
+
 
 ## CouchDB
 CouchDB Buckets 구조를 대략적으로 설명한다.
@@ -25,4 +27,3 @@ CouchDB Buckets 구조를 대략적으로 설명한다.
     * PcAccount : PcId Key로 Value 저장
 * Memcache
   * PcCache : PcId를 Key로 Pc가 현재 어느 게임서버에서 어떤 상태인지 저장
-
